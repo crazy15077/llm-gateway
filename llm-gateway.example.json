@@ -1,0 +1,33 @@
+{
+  "port": 3000,
+  "providers": [
+    {
+      "name": "openai-primary",
+      "apiKey": "sk-your-key-here",
+      "baseUrl": "https://api.openai.com",
+      "priority": 1,
+      "maxConcurrent": 10,
+      "rateLimitRpm": 60,
+      "models": ["gpt-4", "gpt-4-turbo", "gpt-3.5-turbo"],
+      "timeout": 30000
+    },
+    {
+      "name": "anthropic-fallback",
+      "apiKey": "sk-ant-your-key-here",
+      "baseUrl": "https://api.anthropic.com",
+      "priority": 2,
+      "maxConcurrent": 5,
+      "rateLimitRpm": 30,
+      "models": ["claude-3-opus", "claude-3-sonnet"],
+      "timeout": 60000
+    }
+  ],
+  "routing": {
+    "strategy": "priority",
+    "fallbackEnabled": true,
+    "healthCheckInterval": 30000
+  },
+  "logging": {
+    "level": "info"
+  }
+}
